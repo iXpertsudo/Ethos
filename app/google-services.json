@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1031006163606",
+    "project_id": "ethos-19906",
+    "storage_bucket": "ethos-19906.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1031006163606:android:6fbd4e60110a51d215a8b7",
+        "android_client_info": {
+          "package_name": "com.victor.ethos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAiCnoCaXcUlNjg1cEiMG_KBWBuZ0w_GQU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

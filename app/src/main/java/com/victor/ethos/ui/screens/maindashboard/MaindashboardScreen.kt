@@ -1,0 +1,256 @@
+package com.victor.ethos.ui.screens.maindashboard
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable // Required for navigation
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+
+// --- Brand tokens ---
+private val GreenDark   = Color(0xFF1B4332)
+private val GreenMid    = Color(0xFF2D6A4F)
+private val GreenAccent = Color(0xFF95D5B2)
+private val Coral       = Color(0xFFE07A5F)
+private val Navy        = Color(0xFF3D5A80)
+private val Amber       = Color(0xFFBC6C25)
+private val PageBg      = Color(0xFFF4F6F3)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun Main_dashboardScreen(navController: NavHostController) {
+    Scaffold(
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = {
+                    Text(
+                        text = "ETHOS",
+                        fontWeight = FontWeight.Black,
+                        letterSpacing = 3.sp,
+                        color = GreenDark
+                    )
+                },
+                actions = {
+                    Box(
+                        modifier = Modifier
+                            .padding(end = 12.dp)
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(GreenDark)
+                            .clickable { /* Navigate to Profile */ },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Person,
+                            contentDescription = "Profile",
+                            tint = GreenAccent,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = Color.White
+                )
+            )
+        },
+        bottomBar = {
+            NavigationBar(
+                containerColor = Color.White,
+                tonalElevation = 0.dp
+            ) {
+                NavigationBarItem(
+                    icon = { Icon(Icons.Default.Home, contentDescription = "Home") },
+                    label = { Text("Home", fontSize = 10.sp) },
+                    selected = true,
+                    onClick = { },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = GreenDark,
+                        selectedTextColor = GreenDark,
+                        indicatorColor = Coral.copy(alpha = 0.15f)
+                    )
+                )
+                NavigationBarItem(
+                    icon = { Icon(Icons.Default.Explore, contentDescription = "Map") },
+                    label = { Text("Map", fontSize = 10.sp) },
+                    selected = false,
+                    onClick = { /* Navigate to Map */ }
+                )
+                NavigationBarItem(
+                    icon = { Icon(Icons.Default.AccountBalanceWallet, contentDescription = "Ledger") },
+                    label = { Text("Ledger", fontSize = 10.sp) },
+                    selected = false,
+                    onClick = { /* Navigate to Ledger */ }
+                )
+                NavigationBarItem(
+                    icon = { Icon(Icons.Default.Groups, contentDescription = "Community") },
+                    label = { Text("Tribes", fontSize = 10.sp) },
+                    selected = false,
+                    onClick = { /* Navigate to Community */ }
+                )
+            }
+        },
+        containerColor = PageBg
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(horizontal = 16.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp)
+        ) {
+            // --- 1. GREETING ---
+            Column {
+                Text(text = "Jambo, Victor!", fontSize = 13.sp, color = Color.Gray)
+                Text(text = "Your Legacy", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = GreenDark)
+            }
+
+            // --- 2. ETHOS GAUGE CARD ---
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.cardColors(containerColor = GreenDark)
+            ) {
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    Box(
+                        modifier = Modifier
+                            .size(120.dp)
+                            .align(Alignment.TopEnd)
+                            .offset(x = 30.dp, y = (-30).dp)
+                            .background(GreenAccent.copy(alpha = 0.08f), CircleShape)
+                    )
+                    Row(
+                        modifier = Modifier.padding(20.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(76.dp)) {
+                            CircularProgressIndicator(
+                                progress = { 0.65f },
+                                modifier = Modifier.size(76.dp),
+                                color = Coral,
+                                strokeWidth = 7.dp,
+                                trackColor = Color.White.copy(alpha = 0.15f),
+                                strokeCap = StrokeCap.Round
+                            )
+                            Text(text = "65%", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(text = "Guardian Level", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                            Text(text = "340 pts until next rank", color = Color.White.copy(alpha = 0.55f), fontSize = 12.sp)
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Box(modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(Color.White.copy(alpha = 0.15f))) {
+                                Box(modifier = Modifier.fillMaxWidth(0.65f).fillMaxHeight().background(Coral))
+                            }
+                        }
+                    }
+                }
+            }
+
+            // --- 3. GRID (EXPLORE KENYA) ---
+            Text(text = "Explore Kenya", fontWeight = FontWeight.Bold, color = Color(0xFF293241), fontSize = 15.sp)
+
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                item {
+                    DashboardTile(
+                        title = "Shadow Map",
+                        icon = Icons.Default.Map,
+                        accentColor = GreenMid,
+                        filled = false,
+                        onClick = { /* Navigation logic */ }
+                    )
+                }
+                item {
+                    // LINKED TO CONTRIBUTION SUBMISSION
+                    DashboardTile(
+                        title = "Heritage Sites",
+                        icon = Icons.Default.AccountBalance,
+                        accentColor = Coral,
+                        filled = true,
+                        onClick = { navController.navigate("contribution_submission") }
+                    )
+                }
+                item {
+                    DashboardTile(
+                        title = "My Impact",
+                        icon = Icons.Default.Analytics,
+                        accentColor = Navy,
+                        filled = true,
+                        onClick = { navController.navigate("achievement_screen") }
+                    )
+                }
+                item {
+                    DashboardTile(
+                        title = "Settings",
+                        icon = Icons.Default.Settings,
+                        accentColor = Amber,
+                        filled = false,
+                        onClick = { /* Navigation logic */ }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun DashboardTile(
+    title: String,
+    icon: ImageVector,
+    accentColor: Color,
+    filled: Boolean,
+    onClick: () -> Unit
+) {
+    val bgColor    = if (filled) accentColor else Color.White
+    val iconBg     = if (filled) Color.White.copy(alpha = 0.2f) else accentColor.copy(alpha = 0.1f)
+    val iconTint   = if (filled) Color.White else accentColor
+    val textColor  = if (filled) Color.White else Color(0xFF293241)
+
+    Card(
+        modifier = Modifier
+            .height(110.dp)
+            .clickable { onClick() },
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = bgColor),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (filled) 0.dp else 1.dp)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxSize().padding(14.dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Box(
+                modifier = Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(iconBg),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(imageVector = icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(20.dp))
+            }
+            Text(text = title, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = textColor)
+        }
+    }
+}
+
+@Preview
+@Composable
+fun Main_dashboardScreenPreview() {
+    Main_dashboardScreen(rememberNavController())
+}
