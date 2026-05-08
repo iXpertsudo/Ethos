@@ -1,7 +1,8 @@
 package com.victor.ethos.ui.screens.maindashboard
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable // Required for navigation
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -23,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.victor.ethos.navigation.*
 
 // --- Brand tokens ---
 private val GreenDark   = Color(0xFF1B4332)
@@ -54,7 +56,7 @@ fun Main_dashboardScreen(navController: NavHostController) {
                             .size(36.dp)
                             .clip(CircleShape)
                             .background(GreenDark)
-                            .clickable { /* Navigate to Profile */ },
+                            .clickable { navController.navigate(ROUT_PROFILE) },
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -90,19 +92,19 @@ fun Main_dashboardScreen(navController: NavHostController) {
                     icon = { Icon(Icons.Default.Explore, contentDescription = "Map") },
                     label = { Text("Map", fontSize = 10.sp) },
                     selected = false,
-                    onClick = { /* Navigate to Map */ }
+                    onClick = { navController.navigate(ROUT_SHADOW_MAP) }
                 )
                 NavigationBarItem(
                     icon = { Icon(Icons.Default.AccountBalanceWallet, contentDescription = "Ledger") },
                     label = { Text("Ledger", fontSize = 10.sp) },
                     selected = false,
-                    onClick = { /* Navigate to Ledger */ }
+                    onClick = { navController.navigate(ROUT_IMPACT_LEDGER) }
                 )
                 NavigationBarItem(
                     icon = { Icon(Icons.Default.Groups, contentDescription = "Community") },
                     label = { Text("Tribes", fontSize = 10.sp) },
                     selected = false,
-                    onClick = { /* Navigate to Community */ }
+                    onClick = { navController.navigate(ROUT_TRIBES) }
                 )
             }
         },
@@ -177,17 +179,16 @@ fun Main_dashboardScreen(navController: NavHostController) {
                         icon = Icons.Default.Map,
                         accentColor = GreenMid,
                         filled = false,
-                        onClick = { /* Navigation logic */ }
+                        onClick = { navController.navigate(ROUT_SHADOW_MAP) }
                     )
                 }
                 item {
-                    // LINKED TO CONTRIBUTION SUBMISSION
                     DashboardTile(
                         title = "Heritage Sites",
                         icon = Icons.Default.AccountBalance,
                         accentColor = Coral,
                         filled = true,
-                        onClick = { navController.navigate("contribution_submission") }
+                        onClick = { navController.navigate(ROUT_CONTRIBUTION_SUBMISSION) }
                     )
                 }
                 item {
@@ -196,7 +197,7 @@ fun Main_dashboardScreen(navController: NavHostController) {
                         icon = Icons.Default.Analytics,
                         accentColor = Navy,
                         filled = true,
-                        onClick = { navController.navigate("achievement_screen") }
+                        onClick = { navController.navigate(ROUT_IMPACT_HISTORY) }
                     )
                 }
                 item {
@@ -205,7 +206,7 @@ fun Main_dashboardScreen(navController: NavHostController) {
                         icon = Icons.Default.Settings,
                         accentColor = Amber,
                         filled = false,
-                        onClick = { /* Navigation logic */ }
+                        onClick = { navController.navigate(ROUT_SETTINGS) }
                     )
                 }
             }
@@ -221,35 +222,41 @@ fun DashboardTile(
     filled: Boolean,
     onClick: () -> Unit
 ) {
-    val bgColor    = if (filled) accentColor else Color.White
-    val iconBg     = if (filled) Color.White.copy(alpha = 0.2f) else accentColor.copy(alpha = 0.1f)
-    val iconTint   = if (filled) Color.White else accentColor
-    val textColor  = if (filled) Color.White else Color(0xFF293241)
-
     Card(
         modifier = Modifier
+            .fillMaxWidth()
             .height(110.dp)
             .clickable { onClick() },
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = bgColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = if (filled) 0.dp else 1.dp)
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (filled) accentColor else Color.White
+        ),
+        border = if (!filled) BorderStroke(1.dp, Color(0xFFE0E0E0)) else null,
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(14.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            Box(
-                modifier = Modifier.size(38.dp).clip(RoundedCornerShape(12.dp)).background(iconBg),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(imageVector = icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(20.dp))
-            }
-            Text(text = title, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = textColor)
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (filled) Color.White else accentColor,
+                modifier = Modifier.size(28.dp)
+            )
+            Text(
+                text = title,
+                color = if (filled) Color.White else Color(0xFF293241),
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp
+            )
         }
     }
 }
 
-@Preview
+@Preview(showBackground = true)
 @Composable
 fun Main_dashboardScreenPreview() {
     Main_dashboardScreen(rememberNavController())

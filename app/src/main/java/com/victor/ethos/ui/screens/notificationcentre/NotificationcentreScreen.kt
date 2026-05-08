@@ -1,22 +1,24 @@
-package com.victor.ethos.ui.screens.notifications
+package com.victor.ethos.ui.screens.notificationcentre
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.CardGiftcard
-import androidx.compose.material.icons.filled.GroupAdd
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Public
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -26,54 +28,70 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 
-// Data Model for a Notification
-data class NotificationItem(
-    val title: String,
-    val message: String,
-    val time: String,
-    val icon: ImageVector,
-    val iconColor: Color
-)
+// Updated Premium Palette
+private val GreenDark   = Color(0xFF1B4332)
+private val GreenAccent = Color(0xFF95D5B2)
+private val Coral       = Color(0xFFE07A5F)
+private val PageBg      = Color(0xFFF7F9F7)
+private val GlassWhite  = Color.White.copy(alpha = 0.9f)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NotificationScreen(navController: NavHostController) {
-    // Mock Data: Proves you can handle different types of system feedback
-    val notifications = listOf(
-        NotificationItem("Achievement Unlocked!", "You earned the 'Coastal Explorer' badge.", "2m ago", Icons.Default.Star, Color(0xFFFFD700)),
-        NotificationItem("New Tribe Member", "Ken just joined the 'Nairobi Hikers' tribe.", "1h ago", Icons.Default.GroupAdd, Color(0xFF1B4332)),
-        NotificationItem("Daily Reward", "Claim your daily +5 XP bonus now!", "5h ago", Icons.Default.CardGiftcard, Color(0xFFE07A5F))
-    )
-
     Scaffold(
+        containerColor = PageBg,
         topBar = {
-            TopAppBar(
-                title = { Text("NOTIFICATIONS", fontWeight = FontWeight.Bold, fontSize = 16.sp) },
-                navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
-            )
-        }
-    ) { padding ->
-        if (notifications.isEmpty()) {
-            // Empty State: Shows you've thought about all scenarios
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("No notifications yet", color = Color.Gray)
+            Column(modifier = Modifier.background(Color.White).padding(bottom = 12.dp)) {
+                CenterAlignedTopAppBar(
+                    title = {
+                        Text("ACTIVITY PULSE",
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 13.sp,
+                            letterSpacing = 2.sp,
+                            color = GreenDark
+                        )
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = { navController.popBackStack() }) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = GreenDark)
+                        }
+                    },
+                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Color.White)
+                )
             }
-        } else {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .background(Color(0xFFFBFBFB)),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+        }
+    ) { innerPadding ->
+        Column(modifier = Modifier.padding(innerPadding)) {
+
+            // --- PREMIUM STATS HEADER ---
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(24.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Bottom
             ) {
-                items(notifications) { notification ->
-                    NotificationCard(notification)
+                Column {
+                    Text("Updates", fontSize = 28.sp, fontWeight = FontWeight.Black, color = GreenDark)
+                    Text("Stay synced with the ledger", fontSize = 13.sp, color = Color.Gray)
+                }
+                // Unread Badge count
+                Surface(
+                    color = Coral,
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Text("3 NEW", modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        color = Color.White, fontWeight = FontWeight.Bold, fontSize = 10.sp)
+                }
+            }
+
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                items(premiumAlerts) { alert ->
+                    PremiumNotificationCard(alert) {
+                        /* Navigate to Ledger or History */
+                    }
                 }
             }
         }
@@ -81,38 +99,69 @@ fun NotificationScreen(navController: NavHostController) {
 }
 
 @Composable
-fun NotificationCard(notification: NotificationItem) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+fun PremiumNotificationCard(alert: AlertData, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(24.dp))
+            .background(GlassWhite)
+            .border(1.dp, Color.White, RoundedCornerShape(24.dp)) // Subtle glass border
+            .clickable { onClick() }
     ) {
         Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.padding(20.dp),
+            verticalAlignment = Alignment.Top
         ) {
+            // Icon / Avatar Section
             Box(
                 modifier = Modifier
-                    .size(45.dp)
-                    .clip(CircleShape)
-                    .background(notification.iconColor.copy(alpha = 0.15f)),
+                    .size(52.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(alert.color.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(notification.icon, contentDescription = null, tint = notification.iconColor, modifier = Modifier.size(24.dp))
+                Icon(alert.icon, null, tint = alert.color, modifier = Modifier.size(24.dp))
             }
 
             Spacer(modifier = Modifier.width(16.dp))
 
             Column(modifier = Modifier.weight(1f)) {
-                Text(notification.title, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                Text(notification.message, fontSize = 13.sp, color = Color.Gray)
-            }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(alert.title, fontWeight = FontWeight.Bold, color = GreenDark, fontSize = 15.sp)
+                    if (alert.isUnread) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Coral))
+                    }
+                }
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(alert.desc, color = Color.DarkGray.copy(alpha = 0.7f), fontSize = 13.sp, lineHeight = 18.sp)
 
-            Text(notification.time, fontSize = 11.sp, color = Color.LightGray)
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(alert.time, color = Color.LightGray, fontSize = 11.sp)
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text("View Details", color = GreenDark, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                }
+            }
         }
     }
 }
+
+data class AlertData(
+    val title: String,
+    val desc: String,
+    val time: String,
+    val icon: ImageVector,
+    val color: Color,
+    val isUnread: Boolean
+)
+
+val premiumAlerts = listOf(
+    AlertData("Legacy Verified", "Gede Ruins contribution successfully recorded. Check your new ledger entry.", "Just now", Icons.Default.Public, GreenAccent, true),
+    AlertData("Guardian Level Up", "Incredible! You've reached Rank II. New heritage tracks unlocked.", "2h ago", Icons.Default.AutoAwesome, Coral, true),
+    AlertData("Ken is Active", "Ken has just submitted a report for Shimoni Caves. Take a look!", "5h ago", Icons.Default.History, GreenDark, false)
+)
 
 @Preview(showBackground = true)
 @Composable

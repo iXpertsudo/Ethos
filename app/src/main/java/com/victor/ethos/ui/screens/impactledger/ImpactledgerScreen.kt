@@ -1,4 +1,4 @@
-package com.victor.ethos.ui.screens.ledger
+package com.victor.ethos.ui.screens.impactledger
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -7,13 +7,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Fingerprint
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -21,87 +24,72 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 
-// Realistic data class
-data class ImpactEntry(
-    val id: Int,
-    val title: String,
-    val points: Int,
-    val date: String,
-    val icon: ImageVector
-)
+private val GreenDark   = Color(0xFF1B4332)
+private val GreenAccent = Color(0xFF95D5B2)
+private val PageBg      = Color(0xFFF7F9F7)
+private val CoralMain   = Color(0xFFE07A5F)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ImpactLedgerScreen(navController: NavHostController) {
-    // Realistic "New User" data (Small point values)
-    val ledgerItems = listOf(
-        ImpactEntry(1, "Profile Completion", 10, "Today", Icons.Default.Person),
-        ImpactEntry(2, "First Site Check-in", 15, "Yesterday", Icons.Default.LocationOn),
-        ImpactEntry(3, "Welcome Bonus", 5, "2 Days ago", Icons.Default.CardGiftcard)
-    )
-
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(
-                title = { Text("MY ACTIVITY", fontWeight = FontWeight.Bold, fontSize = 16.sp) },
+            TopAppBar(
+                title = { Text("Global Legacy Ledger", fontWeight = FontWeight.Bold, color = GreenDark, fontSize = 16.sp) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = GreenDark)
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Color.White)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
             )
         },
-        bottomBar = {
-            NavigationBar(containerColor = Color.White) {
-                NavigationBarItem(icon = { Icon(Icons.Default.Home, null) }, label = { Text("Home") }, selected = false, onClick = { navController.navigate("main_dashboard") })
-                NavigationBarItem(icon = { Icon(Icons.Default.Explore, null) }, label = { Text("Map") }, selected = false, onClick = { navController.navigate("shadow_map") })
-                NavigationBarItem(icon = { Icon(Icons.Default.AccountBalanceWallet, null) }, label = { Text("Ledger") }, selected = true, onClick = { })
-                NavigationBarItem(icon = { Icon(Icons.Default.Groups, null) }, label = { Text("Tribes") }, selected = false, onClick = { navController.navigate("community_hub") })
-            }
-        }
-    ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .background(Color(0xFFFBFBFB))
-        ) {
-            // 1. Realistic Summary Card (Small totals)
+        containerColor = PageBg
+    ) { innerPadding ->
+        Column(modifier = Modifier.padding(innerPadding)) {
+
+            // --- 1. NETWORK STATUS HEADER (Premium Look) ---
             Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF1B4332))
+                modifier = Modifier.fillMaxWidth().padding(24.dp),
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(containerColor = GreenDark)
             ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    horizontalAlignment = Alignment.Start
-                ) {
-                    Text("Current Balance", color = Color.White.copy(alpha = 0.8f), fontSize = 12.sp)
-                    // Only 30 points - realistic for a new student project
-                    Text("30 XP", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
-                    Divider(modifier = Modifier.padding(vertical = 12.dp), color = Color.White.copy(alpha = 0.2f))
-                    Text("Level 1: Novice Explorer", color = Color(0xFFB7E4C7), fontSize = 12.sp)
+                Row(modifier = Modifier.padding(24.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier.size(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(Icons.Default.Language, null, tint = GreenAccent, modifier = Modifier.size(24.dp))
+                    }
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Column {
+                        Text("TOTAL LEGACY FUND", color = Color.White.copy(alpha = 0.6f), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text("KES 1,240,500.00", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Shield, null, tint = GreenAccent, modifier = Modifier.size(12.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text("Real-time Ledger Verified", color = GreenAccent, fontSize = 10.sp)
+                        }
+                    }
                 }
             }
 
             Text(
-                "Recent Logs",
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Medium,
-                color = Color.Gray
+                "Live Activity Stream",
+                modifier = Modifier.padding(horizontal = 24.dp),
+                fontWeight = FontWeight.Bold,
+                color = GreenDark,
+                fontSize = 14.sp
             )
 
+            // --- 2. THE LEDGER FEED ---
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                contentPadding = PaddingValues(24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                items(ledgerItems) { item ->
-                    SmallLedgerCard(item)
+                items(publicLedgerData) { entry ->
+                    PublicLedgerRow(entry)
                 }
             }
         }
@@ -109,27 +97,50 @@ fun ImpactLedgerScreen(navController: NavHostController) {
 }
 
 @Composable
-fun SmallLedgerCard(item: ImpactEntry) {
+fun PublicLedgerRow(entry: LedgerData) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),
-        border = androidx.compose.foundation.BorderStroke(0.5.dp, Color.LightGray.copy(alpha = 0.5f))
+        elevation = CardDefaults.cardElevation(1.dp)
     ) {
-        Row(
-            modifier = Modifier.padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(item.icon, contentDescription = null, tint = Color(0xFF1B4332), modifier = Modifier.size(20.dp))
-            Spacer(modifier = Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(item.title, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                Text(item.date, color = Color.Gray, fontSize = 11.sp)
+        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            // First Initial Avatar
+            Box(
+                modifier = Modifier.size(40.dp).clip(CircleShape).background(PageBg),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(entry.guardian.take(1), fontWeight = FontWeight.Bold, color = GreenDark)
             }
-            Text("+${item.points}", fontWeight = FontWeight.Bold, color = Color(0xFF2D6A4F), fontSize = 14.sp)
+
+            Spacer(modifier = Modifier.width(16.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(entry.guardian, fontWeight = FontWeight.Bold, color = GreenDark, fontSize = 14.sp)
+                Text(entry.site, color = Color.Gray, fontSize = 11.sp)
+            }
+
+            Column(horizontalAlignment = Alignment.End) {
+                Text(entry.xp, fontWeight = FontWeight.ExtraBold, color = CoralMain, fontSize = 14.sp)
+                // Crypto-style Hash for "Premium Tech" feel
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.Fingerprint, null, tint = Color.LightGray, modifier = Modifier.size(10.dp))
+                    Text(entry.hash, color = Color.LightGray, fontSize = 9.sp, modifier = Modifier.padding(start = 2.dp))
+                }
+            }
         }
     }
 }
+
+data class LedgerData(val guardian: String, val site: String, val xp: String, val hash: String)
+
+val publicLedgerData = listOf(
+    LedgerData("Ken_Heritage88", "Gede Ruins", "+120 XP", "0xbf...33"),
+    LedgerData("Victor", "Shimoni Caves", "+75 XP", "0xac...11"),
+    LedgerData("Joy_Data", "Fort Jesus", "+200 XP", "0xdd...90"),
+    LedgerData("Nairobi_Explorer", "Rabai Church", "+50 XP", "0xee...44"),
+    LedgerData("Anonymous", "Coastal Fund", "+1,000 XP", "0xff...00")
+)
 
 @Preview(showBackground = true)
 @Composable

@@ -2,13 +2,13 @@ package com.victor.ethos.ui.screens.profilesetting
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.Logout
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,23 +22,35 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 
+private val GreenDark = Color(0xFF1B4332)
+private val GreenAccent = Color(0xFF95D5B2)
+private val PageBg = Color(0xFFF7F9F7)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfileSettingsScreen(navController: NavHostController) {
-    // FUNCTIONALITY: State for user details
-    var username by remember { mutableStateOf("Victor") }
-    var bio by remember { mutableStateOf("Software Development Student | Heritage Explorer") }
+fun ProfilesettingsScreen(navController: NavHostController) {
+    var guardianTag by remember { mutableStateOf("Victor") }
+    var stewardBio by remember { mutableStateOf("Senior Heritage Guardian") }
+    var location by remember { mutableStateOf("Nairobi, Kenya") }
 
     Scaffold(
+        containerColor = PageBg,
         topBar = {
-            TopAppBar(
-                title = { Text("MY PROFILE", fontWeight = FontWeight.Bold, fontSize = 16.sp) },
+            CenterAlignedTopAppBar(
+                title = {
+                    Text(
+                        "EDIT IDENTITY",
+                        style = MaterialTheme.typography.labelLarge,
+                        letterSpacing = 2.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBg)
             )
         }
     ) { padding ->
@@ -46,84 +58,107 @@ fun ProfileSettingsScreen(navController: NavHostController) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .background(Color.White)
-                .padding(24.dp),
+                .padding(horizontal = 24.dp)
+                .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // 1. Profile Picture Section
+            Spacer(modifier = Modifier.height(20.dp))
+
             Box(contentAlignment = Alignment.BottomEnd) {
-                Surface(
-                    modifier = Modifier.size(100.dp).clip(CircleShape),
-                    color = Color(0xFFF0F0F0)
+                Box(
+                    modifier = Modifier
+                        .size(100.dp)
+                        .clip(CircleShape)
+                        .background(GreenDark),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        Icons.Default.Person,
-                        contentDescription = null,
-                        modifier = Modifier.padding(20.dp),
-                        tint = Color.Gray
-                    )
+                    Text("V", color = GreenAccent, fontSize = 40.sp, fontWeight = FontWeight.Black)
                 }
-                // Small camera icon to imply functionality
-                Surface(
-                    modifier = Modifier.size(32.dp).clip(CircleShape),
-                    color = Color(0xFF1B4332),
-                    tonalElevation = 4.dp
+                FloatingActionButton(
+                    onClick = { },
+                    modifier = Modifier.size(32.dp),
+                    shape = CircleShape,
+                    containerColor = GreenAccent,
+                    contentColor = GreenDark
                 ) {
-                    Icon(Icons.Default.CameraAlt, contentDescription = null, tint = Color.White, modifier = Modifier.padding(8.dp).size(16.dp))
+                    Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
                 }
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(40.dp))
 
-            // 2. Editable Fields
-            OutlinedTextField(
-                value = username,
-                onValueChange = { username = it },
-                label = { Text("Display Name") },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                singleLine = true
+            Text(
+                "GUARDIAN CREDENTIALS",
+                modifier = Modifier.align(Alignment.Start),
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.Gray,
+                letterSpacing = 1.sp
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            GuardianInput(
+                label = "Guardian Tag",
+                value = guardianTag,
+                onValueChange = { guardianTag = it }
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            OutlinedTextField(
-                value = bio,
-                onValueChange = { bio = it },
-                label = { Text("Bio") },
-                modifier = Modifier.fillMaxWidth().height(100.dp),
-                shape = RoundedCornerShape(12.dp)
+            GuardianInput(
+                label = "Stewardship Bio",
+                value = stewardBio,
+                onValueChange = { stewardBio = it }
             )
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-            // 3. Action Buttons
+            GuardianInput(
+                label = "Primary Region",
+                value = location,
+                onValueChange = { location = it }
+            )
+
+            Spacer(modifier = Modifier.height(40.dp))
+
             Button(
-                onClick = { /* Logic to save locally */ },
-                modifier = Modifier.fillMaxWidth().height(56.dp),
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1B4332))
+                onClick = { navController.popBackStack() },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = GreenDark)
             ) {
-                Text("Update Profile", fontWeight = FontWeight.Bold)
+                Text("Confirm Identity Update", fontWeight = FontWeight.Bold, fontSize = 16.sp)
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            TextButton(
-                onClick = { /* Navigate to Login */ },
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.textButtonColors(contentColor = Color.Red)
-            ) {
-                Icon(Icons.Default.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text("Logout")
-            }
+            Spacer(modifier = Modifier.height(20.dp))
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun GuardianInput(label: String, value: String, onValueChange: (String) -> Unit) {
+    TextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label, color = Color.Gray) },
+        modifier = Modifier.fillMaxWidth(),
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = Color.White,
+            unfocusedContainerColor = Color.White,
+            focusedIndicatorColor = GreenDark,
+            unfocusedIndicatorColor = Color.Transparent,
+            cursorColor = GreenDark
+        ),
+        shape = RoundedCornerShape(12.dp)
+    )
+}
+
 @Preview(showBackground = true)
 @Composable
-fun ProfileSettingsScreenPreview(){
-    ProfileSettingsScreen(rememberNavController())
+fun ProfileSettingsScreenPreview() {
+    ProfilesettingsScreen(rememberNavController())
 }
