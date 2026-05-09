@@ -28,7 +28,7 @@ private val PageBg = Color(0xFFF7F9F7)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProfilesettingsScreen(navController: NavHostController) {
+fun ProfileSettingsScreen(navController: NavHostController) {
     var guardianTag by remember { mutableStateOf("Victor") }
     var stewardBio by remember { mutableStateOf("Senior Heritage Guardian") }
     var location by remember { mutableStateOf("Nairobi, Kenya") }
@@ -160,5 +160,5 @@ fun GuardianInput(label: String, value: String, onValueChange: (String) -> Unit)
 @Preview(showBackground = true)
 @Composable
 fun ProfileSettingsScreenPreview() {
-    ProfilesettingsScreen(rememberNavController())
+    ProfileSettingsScreen(rememberNavController())
 }

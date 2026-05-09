@@ -90,7 +90,7 @@ fun NotificationScreen(navController: NavHostController) {
             ) {
                 items(premiumAlerts) { alert ->
                     PremiumNotificationCard(alert) {
-                        /* Navigate to Ledger or History */
+                        navController.navigate(alert.route)
                     }
                 }
             }
@@ -154,13 +154,14 @@ data class AlertData(
     val time: String,
     val icon: ImageVector,
     val color: Color,
-    val isUnread: Boolean
+    val isUnread: Boolean,
+    val route: String
 )
 
 val premiumAlerts = listOf(
-    AlertData("Legacy Verified", "Gede Ruins contribution successfully recorded. Check your new ledger entry.", "Just now", Icons.Default.Public, GreenAccent, true),
-    AlertData("Guardian Level Up", "Incredible! You've reached Rank II. New heritage tracks unlocked.", "2h ago", Icons.Default.AutoAwesome, Coral, true),
-    AlertData("Ken is Active", "Ken has just submitted a report for Shimoni Caves. Take a look!", "5h ago", Icons.Default.History, GreenDark, false)
+    AlertData("Legacy Verified", "Gede Ruins contribution successfully recorded. Check your new ledger entry.", "Just now", Icons.Default.Public, GreenAccent, true, "impact_history"),
+    AlertData("Guardian Level Up", "Incredible! You've reached Rank II. New heritage tracks unlocked.", "2h ago", Icons.Default.AutoAwesome, Coral, true, "achievement"),
+    AlertData("Ken is Active", "Ken has just submitted a report for Shimoni Caves. Take a look!", "5h ago", Icons.Default.History, GreenDark, false, "member_discovery")
 )
 
 @Preview(showBackground = true)

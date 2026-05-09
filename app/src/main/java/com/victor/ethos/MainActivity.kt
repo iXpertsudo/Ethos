@@ -4,13 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.*
 import com.victor.ethos.navigation.AppNavHost
 import com.victor.ethos.ui.theme.EthosTheme
 
@@ -19,9 +14,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            // State to manage dark mode toggle
+            val systemInDarkTheme = isSystemInDarkTheme()
+            var isDarkMode by remember { mutableStateOf(systemInDarkTheme) }
 
-            AppNavHost()
-
+            EthosTheme(darkTheme = isDarkMode) {
+                AppNavHost()
+            }
         }
     }
 }

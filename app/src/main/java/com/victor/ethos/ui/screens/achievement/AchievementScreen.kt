@@ -23,8 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.victor.ethos.navigation.ROUT_LEADERBOARD
 
-// Matching your exact color palette from the screenshots
 private val GreenHeader = Color(0xFF1B4332)
 private val CoralAccent = Color(0xFFE07A5F)
 private val PageBg      = Color(0xFFF7F9F7)
@@ -56,7 +56,6 @@ fun AchievementScreen(navController: NavHostController) {
         ) {
             Spacer(modifier = Modifier.height(20.dp))
 
-            // --- Level Info Section (Matching your Dark Green Card) ---
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(28.dp),
@@ -80,7 +79,6 @@ fun AchievementScreen(navController: NavHostController) {
 
                     Spacer(modifier = Modifier.height(20.dp))
 
-                    // Progress Bar
                     LinearProgressIndicator(
                         progress = { 0.7f },
                         modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
@@ -114,7 +112,6 @@ fun AchievementScreen(navController: NavHostController) {
                 color = GreenHeader
             )
 
-            // --- Medals Grid ---
             val badges = listOf(
                 BadgeData("Legacy Pioneer", "First 10 uploads", true),
                 BadgeData("Gede Guardian", "Documented Gede Ruins", true),
@@ -132,9 +129,8 @@ fun AchievementScreen(navController: NavHostController) {
                 items(badges) { badge -> BadgeItem(badge) }
             }
 
-            // --- NAVIGATION BUTTON (MATCHING YOUR STYLE) ---
             Button(
-                onClick = { navController.navigate("leaderboard_screen") },
+                onClick = { navController.navigate(ROUT_LEADERBOARD) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 24.dp)

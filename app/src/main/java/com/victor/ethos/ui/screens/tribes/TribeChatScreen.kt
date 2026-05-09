@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.victor.ethos.navigation.ROUT_MEMBER_DISCOVERY
 
 // --- Brand Tokens from your Design ---
 private val GreenDark   = Color(0xFF1B4332)
@@ -275,7 +276,7 @@ fun ChatBubble(message: ChatMessage, navController: NavHostController) {
                     fontWeight = FontWeight.ExtraBold,
                     color = GreenDark,
                     modifier = Modifier.clickable {
-                        navController.navigate("member_discovery_screen")
+                        navController.navigate(ROUT_MEMBER_DISCOVERY)
                     }
                 )
             }

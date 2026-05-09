@@ -152,7 +152,7 @@ fun StkPushScreen(navController: NavHostController) {
                         modifier = Modifier.size(20.dp)
                     )
                 }
-                Column(modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.height(24.dp)) {
                     Text(
                         text = "Gede Ruins Preservation",
                         fontSize = 12.sp,
@@ -297,7 +297,7 @@ fun StkPushScreen(navController: NavHostController) {
                 )
             }
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(24.dp))
 
             // ── 5. CTA BUTTON ────────────────────────────────────
             Column(
@@ -313,8 +313,7 @@ fun StkPushScreen(navController: NavHostController) {
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(50.dp)
-                        .navigationBarsPadding(),
+                        .height(50.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = GreenDark),
                     shape = RoundedCornerShape(14.dp)
                 ) {

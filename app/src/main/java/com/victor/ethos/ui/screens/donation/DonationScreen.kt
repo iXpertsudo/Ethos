@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.victor.ethos.navigation.ROUT_IMPACT_SUCCESS
 
 // --- Specialized Palette from your design ---
 private val GreenDark  = Color(0xFF1B4332)
@@ -164,9 +165,9 @@ fun DonationScreen(navController: NavHostController) {
             Button(
                 onClick = {
                     // Move to the actual digital receipt page
-                    navController.navigate("impact_success_screen")
+                    navController.navigate(ROUT_IMPACT_SUCCESS)
                 },
-                modifier = Modifier.fillMaxWidth().height(56.dp).navigationBarsPadding(),
+                modifier = Modifier.fillMaxWidth().height(56.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = GreenDark),
                 shape = RoundedCornerShape(16.dp)
             ) {

@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.victor.ethos.navigation.ROUT_IMPACT_HISTORY
+import com.victor.ethos.navigation.ROUT_MAIN_DASHBOARD
 
 private val GreenDark = Color(0xFF1B4332)
 private val CoralMain = Color(0xFFE07A5F)
@@ -96,17 +98,16 @@ fun DonationReceiptScreen(navController: NavHostController) {
         Button(
             onClick = {
                 // Navigate to Impact History to see the full list of contributions
-                navController.navigate("impact_history_screen")
+                navController.navigate(ROUT_MAIN_DASHBOARD)
             },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp)
-                .align(Alignment.BottomCenter)
-                .navigationBarsPadding(),
+                .align(Alignment.BottomCenter),
             colors = ButtonDefaults.buttonColors(containerColor = Color.White),
             shape = RoundedCornerShape(16.dp)
         ) {
-            Text("View My Impact History", color = GreenDark, fontWeight = FontWeight.Bold)
+            Text("Back to Home", color = GreenDark, fontWeight = FontWeight.Bold)
         }
     }
 }

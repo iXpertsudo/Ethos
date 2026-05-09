@@ -10,7 +10,6 @@ import com.victor.ethos.ui.screens.achievement.AchievementScreen
 import com.victor.ethos.ui.screens.auth.LogInScreen
 import com.victor.ethos.ui.screens.auth.SignUpScreen
 import com.victor.ethos.ui.screens.tribecreator.Tribe_creatorScreen
-import com.victor.ethos.ui.screens.tribecreator.Tribe_creatorScreenPreview
 import com.victor.ethos.ui.screens.tribes.TribesScreen
 import com.victor.ethos.ui.screens.contributionsubmission.ContributionSubmissionScreen
 import com.victor.ethos.ui.screens.donation.DonationScreen
@@ -38,14 +37,12 @@ import com.victor.ethos.ui.screens.splash.SplashScreen
 import com.victor.ethos.ui.screens.stkpush.StkPushScreen
 import com.victor.ethos.ui.screens.tribes.TribeChatScreen
 
-
 @Composable
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
     startDestination: String = ROUT_SPLASH
 ) {
-
     NavHost(
         navController = navController,
         startDestination = startDestination,
@@ -60,128 +57,86 @@ fun AppNavHost(
         composable(ROUT_ONBOARDING2) {
             OnboardingScreen2(navController)
         }
-
         composable(ROUT_ONBOARDING3) {
             OnboardingScreen3(navController)
         }
-
         composable(ROUT_ONBOARDING4) {
             OnboardingScreen4(navController)
         }
-
         composable(ROUT_ONBOARDING5) {
             OnboardingScreen5(navController)
         }
-
-        composable(ROUT_MAIN_DASHBOARD) {
-            Main_dashboardScreen(navController)
-        }
-
-        composable(ROUT_SHADOW_MAP) {
-            ShadowMapScreen(navController)
-        }
-
-        composable(ROUT_IMPACT_LEDGER) {
-            ImpactLedgerScreen(navController)
-        }
-
-        composable(ROUT_TRIBES) {
-            TribesScreen(navController)
-        }
-
-        composable(ROUT_TRIBE_CREATOR) {
-            Tribe_creatorScreen(navController)
-        }
-
-        composable(ROUT_SITE_PROFILE) {
-            SiteProfileScreen(navController)
-
-        }
-
-        composable(ROUT_LEADERBOARD) {
-            LeaderboardScreen(navController)
-        }
-
-        composable(ROUT_PROFILE_SETTINGS) {
-            ProfileSettingsScreen(navController)
-        }
-
-        composable(ROUT_NOTIFICATION_CENTRE) {
-            NotificationScreen(navController)
-        }
-
-        composable(ROUT_ACHIEVEMENT) {
-            AchievementScreen(navController)
-        }
-
-        composable(ROUT_TRIBE_CHAT) {
-            TribeChatScreen(navController)
-        }
-
-        composable(ROUT_CONTRIBUTION_SUBMISSION) {
-            ContributionSubmissionScreen(navController)
-        }
-
-        composable(ROUT_IMPACT_SUCCESS) {
-            ImpactSuccessScreen(navController)
-        }
-
-        composable(ROUT_IMPACT_HISTORY){
-            ImpactHistoryScreen(navController)
-        }
-
-        composable(ROUT_MEMBER_DISCOVERY){
-            MemberDiscoveryScreen(navController)
-        }
-
-        composable(ROUT_IMPACT_CATEGORY) {
-            ImpactCategoryScreen(navController)
-        }
-
-        composable(ROUT_DONATION) {
-            DonationScreen(navController)
-        }
-
-        composable(ROUT_STK_PUSH) {
-            StkPushScreen(navController)
-        }
-
-        composable(ROUT_DONATION_RECEIPT) {
-            DonationReceiptScreen(navController)
-        }
-
         composable(ROUT_SIGN_UP) {
             SignUpScreen(navController)
         }
-
         composable(ROUT_LOGIN) {
             LogInScreen(navController)
         }
-
+        composable(ROUT_MAIN_DASHBOARD) {
+            Main_dashboardScreen(navController)
+        }
+        composable(ROUT_SHADOW_MAP) {
+            ShadowMapScreen(navController)
+        }
+        composable(ROUT_IMPACT_LEDGER) {
+            ImpactLedgerScreen(navController)
+        }
+        composable(ROUT_TRIBES) {
+            TribesScreen(navController)
+        }
+        composable(ROUT_TRIBE_CREATOR) {
+            Tribe_creatorScreen(navController)
+        }
+        composable(ROUT_SITE_PROFILE) {
+            SiteProfileScreen(navController)
+        }
+        composable(ROUT_LEADERBOARD) {
+            LeaderboardScreen(navController)
+        }
+        composable(ROUT_PROFILE_SETTINGS) {
+            ProfileSettingsScreen(navController)
+        }
+        composable(ROUT_NOTIFICATION_CENTRE) {
+            NotificationScreen(navController)
+        }
+        composable(ROUT_ACHIEVEMENT) {
+            AchievementScreen(navController)
+        }
+        composable(ROUT_TRIBE_CHAT) {
+            TribeChatScreen(navController)
+        }
+        composable(ROUT_CONTRIBUTION_SUBMISSION) {
+            ContributionSubmissionScreen(navController)
+        }
+        composable(ROUT_IMPACT_SUCCESS) {
+            ImpactSuccessScreen(navController)
+        }
+        composable(ROUT_IMPACT_HISTORY) {
+            ImpactHistoryScreen(navController)
+        }
+        composable(ROUT_MEMBER_DISCOVERY) {
+            MemberDiscoveryScreen(navController)
+        }
+        composable(ROUT_IMPACT_CATEGORY) {
+            ImpactCategoryScreen(navController)
+        }
+        composable(ROUT_DONATION) {
+            DonationScreen(navController)
+        }
+        composable(ROUT_STK_PUSH) {
+            StkPushScreen(navController)
+        }
+        composable(ROUT_DONATION_RECEIPT) {
+            DonationReceiptScreen(navController)
+        }
         composable(ROUT_PROFILE) {
             ProfileScreen(navController)
         }
-
         composable(ROUT_SETTINGS) {
             SettingsScreen(navController)
         }
-
         composable(ROUT_HELP) {
             HelpScreen(navController)
         }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
 }

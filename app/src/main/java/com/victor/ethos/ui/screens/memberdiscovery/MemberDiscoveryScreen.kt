@@ -27,6 +27,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.victor.ethos.navigation.ROUT_SITE_PROFILE
+import java.lang.reflect.Member
 
 // --- Brand Tokens (Exact match to previous screens) ---
 private val GreenDark = Color(0xFF1B4332)
@@ -98,9 +100,9 @@ fun MemberDiscoveryScreen(navController: NavHostController) {
 
                     // Stats Row
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                        StatItem("XP", "15.4k")
-                        StatItem("Sites", "12")
-                        StatItem("Verified", "8")
+                        MemberStatItem("XP", "15.4k")
+                        MemberStatItem("Sites", "12")
+                        MemberStatItem("Verified", "8")
                     }
                 }
             }
@@ -134,7 +136,7 @@ fun MemberDiscoveryScreen(navController: NavHostController) {
                 items(sampleContributions) { site ->
                     ContributionCard(site) {
                         // NAVIGATION TO SITE PROFILE SCREEN
-                        navController.navigate("site_profile_screen")
+                        navController.navigate(ROUT_SITE_PROFILE)
                     }
                 }
             }
@@ -188,7 +190,7 @@ fun ContributionCard(site: SiteData, onClick: () -> Unit) {
 }
 
 @Composable
-fun StatItem(label: String, value: String) {
+fun MemberStatItem(label: String, value: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(value, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
         Text(label, color = Color.White.copy(alpha = 0.6f), fontSize = 11.sp)

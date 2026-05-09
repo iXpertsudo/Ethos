@@ -21,6 +21,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.victor.ethos.navigation.ROUT_CONTRIBUTION_SUBMISSION
+import com.victor.ethos.navigation.ROUT_SHADOW_MAP
 
 private val GreenDark = Color(0xFF1B4332)
 private val GreenMid  = Color(0xFF2D6A4F)
@@ -45,7 +47,7 @@ fun SiteProfileScreen(navController: NavHostController) {
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     OutlinedButton(
-                        onClick = { navController.navigate("shadow_map_screen") },
+                        onClick = { navController.navigate(ROUT_SHADOW_MAP) },
                         modifier = Modifier
                             .weight(1f)
                             .height(46.dp),
@@ -70,7 +72,7 @@ fun SiteProfileScreen(navController: NavHostController) {
                     }
 
                     Button(
-                        onClick = { /* Navigate to Stkpush or Contribution */ },
+                        onClick  = { navController.navigate(ROUT_CONTRIBUTION_SUBMISSION) } ,
                         modifier = Modifier
                             .weight(1f)
                             .height(46.dp),

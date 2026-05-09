@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.victor.ethos.navigation.ROUT_SIGN_UP
 
 @Composable
 fun OnboardingScreen5(navController: NavHostController) {
@@ -143,7 +144,7 @@ fun OnboardingScreen5(navController: NavHostController) {
             }
 
             Button(
-                onClick = { navController.navigate("signup") }, // Navigating to signup
+                onClick = { navController.navigate(ROUT_SIGN_UP) }, // Navigating to signup
                 modifier = Modifier.fillMaxWidth().height(60.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color.White),
                 shape = RoundedCornerShape(30.dp)

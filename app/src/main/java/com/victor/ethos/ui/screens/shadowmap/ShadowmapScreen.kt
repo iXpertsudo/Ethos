@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.victor.ethos.navigation.ROUT_STK_PUSH
+import androidx.compose.foundation.clickable
+import com.victor.ethos.navigation.ROUT_SITE_PROFILE
 
 // --- Specialized Map Palette ---
 private val MapDark   = Color(0xFF0B0D0B)
@@ -218,16 +220,17 @@ fun ShadowMapScreen(navController: NavHostController) {
             )
         }
 
-        // ── 5. FLOATING SITE CARD ────────────────────────────
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .background(Color.White)
-                .navigationBarsPadding()
-                .padding(horizontal = 16.dp, vertical = 20.dp)
-        ) {
+            // ── 5. FLOATING SITE CARD ────────────────────────────────
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                    .background(Color.White)
+                    .clickable { navController.navigate(ROUT_SITE_PROFILE) } // ← ADD THIS
+                    .navigationBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 20.dp)
+            ) {
             Column {
                 // Drag handle
                 Box(

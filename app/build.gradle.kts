@@ -11,6 +11,7 @@ android {
             minorApiLevel = 1
         }
     }
+    useLibrary("org.apache.http.legacy")
 
     defaultConfig {
         applicationId = "com.victor.ethos"
@@ -69,4 +70,7 @@ dependencies {
     implementation("com.google.maps.android:maps-compose:4.3.3")
     implementation("com.google.android.gms:play-services-maps:18.2.0")
     implementation("com.cloudinary:cloudinary-android:2.5.0")
+    implementation("io.coil-kt:coil-compose:2.6.0")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.google.firebase:firebase-database:20.3.0")
 }

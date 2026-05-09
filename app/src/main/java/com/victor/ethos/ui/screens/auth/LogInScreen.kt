@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -33,7 +34,8 @@ import com.victor.ethos.navigation.ROUT_SIGN_UP
 @Composable
 fun LogInScreen(navController: NavHostController) {
     // Firebase and Context setup
-    val auth = FirebaseAuth.getInstance()
+    val isPreview = LocalInspectionMode.current
+    val auth = if (isPreview) null else FirebaseAuth.getInstance()
     val context = LocalContext.current
 
     // States to capture user input and handle visibility
@@ -175,20 +177,26 @@ fun LogInScreen(navController: NavHostController) {
                 // --- SIGN IN BUTTON (CONNECTED TO FIREBASE) ---
                 Button(
                     onClick = {
-                        if (email.isNotEmpty() && password.isNotEmpty()) {
-                            auth.signInWithEmailAndPassword(email.trim(), password)
-                                .addOnCompleteListener { task ->
-                                    if (task.isSuccessful) {
-                                        // Navigate to your main screen route
-                                        navController.navigate("main_dashboard") {
-                                            popUpTo("login") { inclusive = true }
+                        if (auth != null) {
+                            if (email.isNotEmpty() && password.isNotEmpty()) {
+                                auth.signInWithEmailAndPassword(email.trim(), password)
+                                    .addOnCompleteListener { task ->
+                                        if (task.isSuccessful) {
+                                            // Navigate to your main screen route
+                                            navController.navigate("main_dashboard") {
+                                                popUpTo("login") { inclusive = true }
+                                            }
+                                        } else {
+                                            Toast.makeText(
+                                                context,
+                                                "Error: ${task.exception?.message}",
+                                                Toast.LENGTH_SHORT
+                                            ).show()
                                         }
-                                    } else {
-                                        Toast.makeText(context, "Error: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
                                     }
-                                }
-                        } else {
-                            Toast.makeText(context, "Please fill in all fields", Toast.LENGTH_SHORT).show()
+                            } else {
+                                Toast.makeText(context, "Please fill in all fields", Toast.LENGTH_SHORT).show()
+                            }
                         }
                     },
                     modifier = Modifier

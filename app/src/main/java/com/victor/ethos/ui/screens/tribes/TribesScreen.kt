@@ -8,7 +8,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Search
@@ -24,8 +25,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.victor.ethos.navigation.ROUT_TRIBE_CHAT
+import com.victor.ethos.navigation.ROUT_TRIBE_CREATOR
 
-// --- Brand Colors (Matching your Achievement/Leaderboard screens) ---
 private val GreenDark = Color(0xFF1B4332)
 private val CoralMain = Color(0xFFE07A5F)
 private val PageBg    = Color(0xFFF7F9F7)
@@ -37,13 +39,18 @@ fun TribesScreen(navController: NavHostController) {
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Community Hub", fontWeight = FontWeight.Bold, color = GreenDark) },
+                title = {
+                    Text("Community Hub", fontWeight = FontWeight.Bold, color = GreenDark)
+                },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = GreenDark)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back", tint = GreenDark)
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = CardWhite)
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = CardWhite
+                )
             )
         },
         containerColor = PageBg
@@ -53,17 +60,49 @@ fun TribesScreen(navController: NavHostController) {
                 .fillMaxSize()
                 .padding(innerPadding)
                 .padding(horizontal = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item { Spacer(modifier = Modifier.height(10.dp)) }
 
-            // --- 1. FEATURED TRIBE CARD ---
+            // ── CREATE TRIBE BUTTON ──────────────────────────────
             item {
-                Text("Your Active Tribe", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = GreenDark)
+                Button(
+                    onClick = { navController.navigate(ROUT_TRIBE_CREATOR) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = GreenDark),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Icon(
+                        Icons.Default.Add,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        "Create a New Tribe",
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+            }
+
+            // ── YOUR ACTIVE TRIBE ────────────────────────────────
+            item {
+                Text(
+                    "Your Active Tribe",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    color = GreenDark
+                )
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Card(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { navController.navigate(ROUT_TRIBE_CHAT) },
                     shape = RoundedCornerShape(28.dp),
                     colors = CardDefaults.cardColors(containerColor = GreenDark)
                 ) {
@@ -74,40 +113,69 @@ fun TribesScreen(navController: NavHostController) {
                                 shape = RoundedCornerShape(12.dp),
                                 color = Color.White.copy(alpha = 0.1f)
                             ) {
-                                Icon(Icons.Default.Groups, null, tint = CoralMain, modifier = Modifier.padding(10.dp))
+                                Icon(
+                                    Icons.Default.Groups,
+                                    contentDescription = null,
+                                    tint = CoralMain,
+                                    modifier = Modifier.padding(10.dp)
+                                )
                             }
                             Spacer(modifier = Modifier.width(16.dp))
                             Column {
-                                Text("Mijikenda Guardians", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                                Text("1,240 Members • #3 in Kenya", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp)
+                                Text(
+                                    "Mijikenda Guardians",
+                                    color = Color.White,
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    "1,240 Members • #3 in Kenya",
+                                    color = Color.White.copy(alpha = 0.7f),
+                                    fontSize = 12.sp
+                                )
                             }
                         }
 
                         Spacer(modifier = Modifier.height(20.dp))
 
-                        // Button to navigate to Tribe Chat
                         Button(
-                            onClick = { navController.navigate("tribe_chat_screen") },
-                            modifier = Modifier.fillMaxWidth().height(50.dp),
+                            onClick = { navController.navigate(ROUT_TRIBE_CHAT) },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(50.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = CoralMain),
                             shape = RoundedCornerShape(14.dp)
                         ) {
-                            Icon(Icons.Default.ChatBubbleOutline, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                            Icon(
+                                Icons.Default.ChatBubbleOutline,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(18.dp)
+                            )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Open Tribe Chat", fontWeight = FontWeight.Bold, color = Color.White)
+                            Text(
+                                "Open Tribe Chat",
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
+                            )
                         }
                     }
                 }
             }
 
-            // --- 2. EXPLORE MORE SECTION ---
+            // ── DISCOVER TRIBES ──────────────────────────────────
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Discover Tribes", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = GreenDark)
+                    Text(
+                        "Discover Tribes",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                        color = GreenDark
+                    )
                     Icon(Icons.Default.Search, contentDescription = null, tint = GreenDark)
                 }
             }
@@ -119,7 +187,7 @@ fun TribesScreen(navController: NavHostController) {
             )
 
             items(otherTribes) { tribe ->
-                SuggestedTribeItem(tribe)
+                SuggestedTribeItem(tribe, navController)
             }
 
             item { Spacer(modifier = Modifier.height(30.dp)) }
@@ -128,9 +196,11 @@ fun TribesScreen(navController: NavHostController) {
 }
 
 @Composable
-fun SuggestedTribeItem(tribe: TribeData) {
+fun SuggestedTribeItem(tribe: TribeData, navController: NavHostController) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { navController.navigate(ROUT_TRIBE_CHAT) },
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = CardWhite),
         elevation = CardDefaults.cardElevation(1.dp)
@@ -172,10 +242,6 @@ data class TribeData(val name: String, val members: Int, val description: String
 
 @Preview(showBackground = true)
 @Composable
-fun TribesScreenPreview(){
-
+fun TribesScreenPreview() {
     TribesScreen(rememberNavController())
-
-
 }
-

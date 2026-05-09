@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.victor.ethos.navigation.ROUT_DONATION_RECEIPT
 import kotlinx.coroutines.delay
 
 // --- Premium Palette ---
@@ -34,7 +35,7 @@ fun ImpactSuccessScreen(navController: NavHostController) {
     // This effect ensures the user doesn't get stuck here; it moves to the receipt after 3 seconds.
     LaunchedEffect(Unit) {
         delay(3000)
-        navController.navigate("donation_receipt_screen") {
+        navController.navigate(ROUT_DONATION_RECEIPT) {
             // Clearing the stack prevents the user from clicking "back" into a finished payment process.
             popUpTo("donation_screen") { inclusive = true }
         }
